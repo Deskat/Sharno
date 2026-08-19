@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "sharno",
+  "version": "1.0.0",
+  "name": "Sharno",
+  "description": "Fabric 1.21.4 client with a custom optimized 2D render layer.",
+  "authors": [
+    "Arbuz473"
+  ],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/sharno/logo.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.sharno.SharnoClient"
+    ]
+  },
+  "mixins": [
+    "sharno.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.9",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

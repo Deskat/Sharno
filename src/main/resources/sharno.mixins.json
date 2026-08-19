@@ -1,0 +1,17 @@
+{
+  "required": true,
+  "package": "com.sharno.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [],
+  "client": [
+    "SimpleOptionAccessor",
+    "KeyboardMixin",
+    "LivingEntityRendererMixin",
+    "MinecraftClientMixin",
+    "ClientPlayerEntityMixin",
+    "ClientCommonNetworkHandlerAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

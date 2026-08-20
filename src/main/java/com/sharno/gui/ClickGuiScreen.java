@@ -118,6 +118,8 @@ public final class ClickGuiScreen extends Screen {
                     } catch (IllegalArgumentException ignored) {}
                 }
 
+                // Очищаем и восстанавливаем раскрытые модули
+                loadedExpandedModules.clear();
                 if (data.expandedModules != null) {
                     loadedExpandedModules.addAll(data.expandedModules);
                 }
@@ -143,16 +145,28 @@ public final class ClickGuiScreen extends Screen {
                             Object value = settingEntry.getValue();
                             try {
                                 if (setting instanceof BooleanSetting bs && value instanceof Boolean b) {
-                                    bs.set(b); // Заменено с setValue на set
+                                    bs.set(b);
                                 } else if (setting instanceof NumberSetting ns && value instanceof Number n) {
-                                    ns.set(n.doubleValue()); // Заменено с setValue на set
+                                    ns.set(n.doubleValue());
                                 } else if (setting instanceof ModeSetting ms && value instanceof String s) {
                                     ms.set(s);
                                 } else if (setting instanceof ColorSetting cs && value instanceof Number n) {
-                                    cs.set(n.intValue()); // Заменено с setValue на set
+                                    cs.set(n.intValue());
                                 }
                             } catch (Exception ignored) {}
                         }
+                    }
+                }
+
+                // Инициализируем states для всех сохранённых раскрытых модулей
+                for (String moduleName : loadedExpandedModules) {
+                    Module module = findModule(moduleName);
+                    if (module != null) {
+                        ExpansionState state = new ExpansionState();
+                        state.expanded = true;
+                        state.from = 1.0f;
+                        state.startedAt = 0;
+                        settingsExpansion.put(module, state);
                     }
                 }
             }
@@ -187,13 +201,11 @@ public final class ClickGuiScreen extends Screen {
             data.windowY = savedWindowScreenY;
             data.category = savedCategory.name();
 
-            // Собираем раскрытые модули
-            Set<String> allExpanded = new HashSet<>(loadedExpandedModules);
+            // Собираем раскрытые модули ТОЛЬКО из карты settingsExpansion
+            Set<String> allExpanded = new HashSet<>();
             for (Map.Entry<Module, ExpansionState> entry : settingsExpansion.entrySet()) {
                 if (entry.getValue().expanded) {
                     allExpanded.add(entry.getKey().name());
-                } else {
-                    allExpanded.remove(entry.getKey().name());
                 }
             }
             data.expandedModules = new java.util.ArrayList<>(allExpanded);

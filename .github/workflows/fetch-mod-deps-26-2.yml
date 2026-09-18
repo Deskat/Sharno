@@ -34,11 +34,16 @@ jobs:
             unzip -t "$out" >/dev/null
           }
 
-          fetch mods/cloth-config-26.2.155.jar             "https://edge.forgecdn.net/files/8269/700/cloth-config-26.2.155.jar"             "https://cursemaven.com/curse/maven/cloth-config-348521/8269699/cloth-config-348521-8269699.jar"
+          fetch mods/cloth-config-26.2.155.jar             "https://cdn.modrinth.com/data/9s6osm5g/versions/Nv3xnWXd/cloth-config-26.2.155.jar"
 
           fetch mods/geckolib-fabric-26.2-5.5.4.jar             "https://edge.forgecdn.net/files/8765/919/geckolib-fabric-26.2-5.5.4.jar"             "https://cursemaven.com/curse/maven/geckolib-388172/8765919/geckolib-388172-8765919.jar"
 
           fetch mods/smartbrainlib-fabric-26.2-2.0.2.jar             "https://edge.forgecdn.net/files/8891/243/smartbrainlib-fabric-26.2-2.0.2.jar"             "https://cursemaven.com/curse/maven/smartbrainlib-661293/8891243/smartbrainlib-661293-8891243.jar"
+
+          echo "Verifying loader metadata"
+          unzip -p mods/cloth-config-26.2.155.jar fabric.mod.json | grep -q '"id": "cloth-config"'
+          unzip -p mods/geckolib-fabric-26.2-5.5.4.jar fabric.mod.json | grep -q '"id": "geckolib"'
+          unzip -p mods/smartbrainlib-fabric-26.2-2.0.2.jar fabric.mod.json | grep -q '"id": "smartbrainlib"'
 
           ls -lh mods
           sha256sum mods/*.jar

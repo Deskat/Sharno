@@ -1,0 +1,51 @@
+name: Fetch MC 26.2 mod deps
+
+on:
+  push:
+    branches:
+      - chatgpt-fetch-mods-26-2
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download official mod jars
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p mods
+          fetch() {
+            out="$1"; shift
+            ok=0
+            for u in "$@"; do
+              echo "Trying $u"
+              if curl -fL --retry 3 --retry-delay 2 --connect-timeout 20 -A "Mozilla/5.0" -o "$out" "$u"; then
+                ok=1
+                break
+              fi
+            done
+            if [ "$ok" -ne 1 ]; then
+              echo "Failed to download $out" >&2
+              exit 1
+            fi
+            unzip -t "$out" >/dev/null
+          }
+
+          fetch mods/cloth-config-26.2.155.jar             "https://edge.forgecdn.net/files/8269/700/cloth-config-26.2.155.jar"             "https://cursemaven.com/curse/maven/cloth-config-348521/8269699/cloth-config-348521-8269699.jar"
+
+          fetch mods/geckolib-fabric-26.2-5.5.4.jar             "https://edge.forgecdn.net/files/8765/919/geckolib-fabric-26.2-5.5.4.jar"             "https://cursemaven.com/curse/maven/geckolib-388172/8765919/geckolib-388172-8765919.jar"
+
+          fetch mods/smartbrainlib-fabric-26.2-2.0.2.jar             "https://edge.forgecdn.net/files/8891/243/smartbrainlib-fabric-26.2-2.0.2.jar"             "https://cursemaven.com/curse/maven/smartbrainlib-661293/8891243/smartbrainlib-661293-8891243.jar"
+
+          ls -lh mods
+          sha256sum mods/*.jar
+
+      - name: Upload jars
+        uses: actions/upload-artifact@v4
+        with:
+          name: mc-26-2-deps
+          path: mods/*.jar
+          if-no-files-found: error

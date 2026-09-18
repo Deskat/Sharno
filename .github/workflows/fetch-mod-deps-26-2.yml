@@ -36,7 +36,7 @@ jobs:
 
           fetch mods/cloth-config-26.2.155.jar             "https://cdn.modrinth.com/data/9s6osm5g/versions/Nv3xnWXd/cloth-config-26.2.155.jar"
 
-          fetch mods/geckolib-fabric-26.2-5.5.4.jar             "https://edge.forgecdn.net/files/8765/919/geckolib-fabric-26.2-5.5.4.jar"             "https://cursemaven.com/curse/maven/geckolib-388172/8765919/geckolib-388172-8765919.jar"
+          fetch mods/geckolib-fabric-26.2-5.5.5.jar             "https://edge.forgecdn.net/files/8765/919/geckolib-fabric-26.2-5.5.5.jar"             "https://cursemaven.com/curse/maven/geckolib-388172/8819017/geckolib-388172-8819017.jar"
 
           fetch mods/smartbrainlib-fabric-26.2-2.0.2.jar             "https://edge.forgecdn.net/files/8891/243/smartbrainlib-fabric-26.2-2.0.2.jar"             "https://cursemaven.com/curse/maven/smartbrainlib-661293/8891243/smartbrainlib-661293-8891243.jar"
 
@@ -45,7 +45,7 @@ jobs:
           import json, zipfile
           expected = {
               "mods/cloth-config-26.2.155.jar": "cloth-config",
-              "mods/geckolib-fabric-26.2-5.5.4.jar": "geckolib",
+              "mods/geckolib-fabric-26.2-5.5.5.jar": "geckolib",
               "mods/smartbrainlib-fabric-26.2-2.0.2.jar": "smartbrainlib",
           }
           for path, modid in expected.items():
